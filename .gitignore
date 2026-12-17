@@ -1,0 +1,57 @@
+# ---------- Python ----------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Data (too big for git; download NSL23 from Zenodo) ----------
+data/raw/
+data/frames/
+data/hand_crops/
+data/landmarks/
+*.npz
+*.npy
+
+# ---------- Models (share weights via a Drive link) ----------
+models/*
+!models/README.md
+*.pt
+*.pth
+*.h5
+*.keras
+*.onnx
+*.ckpt
+*.joblib
+*.pkl
+
+# ---------- Media / archives ----------
+*.zip
+*.tar.gz
+*.mov
+*.MOV
+*.mp4
+*.avi
+
+# ---------- Secrets ----------
+.env
+.env.*
+*.key
+
+# ---------- Editors / OS ----------
+.DS_Store
+.vscode/
+.idea/
+
+# ---------- Local tool state ----------
+.claude/settings.local.json
+.mpl/
+.run.lock
+.previous/
+gradio_cached_examples/
+.gradio/

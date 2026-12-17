@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Bash(ls:*)",
+      "Bash(python3 --version)",
+      "Bash(pip list:*)",
+      "Bash(pip show:*)",
+      "Bash(jupyter nbconvert:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "ask": [
+      "Bash(pip install:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Edit(notebooks/**)",
+      "Edit(report/**)"
+    ],
+    "deny": [
+      "Read(data/raw/**)",
+      "Read(models/**/*.pt)",
+      "Read(models/**/*.keras)",
+      "Read(models/**/*.h5)"
+    ]
+  }
+}

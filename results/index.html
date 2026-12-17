@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>NSL23 pilot results</title>
+<style>body{margin:3em auto;padding:0 5%;max-width:920px;color:#183645;font:17px/1.55 system-ui}
+h1,h2{line-height:1.2}h2{margin-top:2em}strong,a{color:#126962}
+table{font-size:.88em;border-collapse:collapse;width:100%;display:block;overflow:auto}
+td,th{padding:.48rem .77rem;text-align:right;border-bottom:1px solid #d5e0e5}
+th:first-child{text-align:left}thead{background:#e1f2ef}img{width:100%;height:auto}
+@media print{table,img{break-inside:avoid}}</style>
+<main><h1>Nepali Sign Language recognition</h1>
+<p>36 consonants · 216 clips · 4 held-out signers · 5 frames per clip</p>
+<p>The combined system recognised <strong>109 of 216 clips</strong>.
+Giving each signer equal weight, accuracy was <strong>50.7%</strong>
+for fusion and <strong>12.5%</strong> for the local reference.
+The mean change in macro-F1 was +34.98 percentage points.</p>
+<h2>What each model contributes</h2>
+<p>Reference uses resized frames. Cropped uses an additional hand crop. Frozen keeps the cropped
+network’s backbone fixed. Landmarks uses 21 hand points. Fusion combines cropped and landmark predictions,
+falling back to the image on 25 of 1,080 frames. SVM uses edge features.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>accuracy</th>
+      <th>precision</th>
+      <th>recall</th>
+      <th>macro_f1</th>
+      <th>f1_sd</th>
+    </tr>
+    <tr>
+      <th>method</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>cropped</th>
+      <td>0.1667</td>
+      <td>0.0924</td>
+      <td>0.1667</td>
+      <td>0.1042</td>
+      <td>0.0950</td>
+    </tr>
+    <tr>
+      <th>frozen</th>
+      <td>0.1424</td>
+      <td>0.0753</td>
+      <td>0.1424</td>
+      <td>0.0842</td>
+      <td>0.0935</td>
+    </tr>
+    <tr>
+      <th>fusion</th>
+      <td>0.5069</td>
+      <td>0.4130</td>
+      <td>0.5069</td>
+      <td>0.4335</td>
+      <td>0.1051</td>
+    </tr>
+    <tr>
+      <th>landmarks</th>
+      <td>0.5035</td>
+      <td>0.4139</td>
+      <td>0.5035</td>
+      <td>0.4343</td>
+      <td>0.0958</td>
+    </tr>
+    <tr>
+      <th>reference</th>
+      <td>0.1250</td>
+      <td>0.0825</td>
+      <td>0.1250</td>
+      <td>0.0838</td>
+      <td>0.0907</td>
+    </tr>
+    <tr>
+      <th>svm</th>
+      <td>0.0972</td>
+      <td>0.0675</td>
+      <td>0.0972</td>
+      <td>0.0637</td>
+      <td>0.1113</td>
+    </tr>
+  </tbody>
+</table>
+<p>Macro-F1 gives the 36 letters equal weight. The last column shows the sample standard deviation across people.
+Values are proportions. See <a href="tables/scores.csv">all scores including pooled clips</a>.</p>
+<img src="figures/comparison.png" alt="Macro-F1 by held-out signer">
+<h2>Accuracy for each test signer</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>cropped</th>
+      <th>frozen</th>
+      <th>fusion</th>
+      <th>landmarks</th>
+      <th>reference</th>
+      <th>svm</th>
+    </tr>
+    <tr>
+      <th>signer</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>S1</th>
+      <td>0.1250</td>
+      <td>0.0556</td>
+      <td>0.4028</td>
+      <td>0.4167</td>
+      <td>0.0694</td>
+      <td>0.0417</td>
+    </tr>
+    <tr>
+      <th>S2</th>
+      <td>0.3194</td>
+      <td>0.2917</td>
+      <td>0.5972</td>
+      <td>0.5694</td>
+      <td>0.2639</td>
+      <td>0.2917</td>
+    </tr>
+    <tr>
+      <th>S3</th>
+      <td>0.1667</td>
+      <td>0.1667</td>
+      <td>0.4722</td>
+      <td>0.4722</td>
+      <td>0.1111</td>
+      <td>0.0278</td>
+    </tr>
+    <tr>
+      <th>S7</th>
+      <td>0.0556</td>
+      <td>0.0556</td>
+      <td>0.5556</td>
+      <td>0.5556</td>
+      <td>0.0556</td>
+      <td>0.0278</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Controlled changes</h2><p>Macro-F1 differences in percentage points.
+Each column measures the effect of an extra crop, adding points, fine-tuning, or the full proposal versus the reference.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>crop</th>
+      <th>add_points</th>
+      <th>fine_tune</th>
+      <th>proposed_vs_base</th>
+    </tr>
+    <tr>
+      <th>signer</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>S1</th>
+      <td>5.4547</td>
+      <td>23.7076</td>
+      <td>5.9637</td>
+      <td>29.1623</td>
+    </tr>
+    <tr>
+      <th>S2</th>
+      <td>2.1557</td>
+      <td>32.5794</td>
+      <td>2.2472</td>
+      <td>34.7350</td>
+    </tr>
+    <tr>
+      <th>S3</th>
+      <td>1.5171</td>
+      <td>29.5370</td>
+      <td>0.0000</td>
+      <td>31.0541</td>
+    </tr>
+    <tr>
+      <th>S7</th>
+      <td>-0.9414</td>
+      <td>45.8951</td>
+      <td>-0.1804</td>
+      <td>44.9537</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Published comparisons</h2>
+<p><a href="https://arxiv.org/pdf/2510.11243">Poudel et al. (2025), Table 1</a> report
+98.99% validation accuracy on a separate image dataset. The reference here adapts their MobileNetV2
+approach to a much smaller four-person pilot. <a href="https://www.amrita.edu/publication/deep-learning-approach-for-nepal-sign-detection/">Vignesh et al.</a>
+report 98.6% on NSL23 with YOLOv8. Their abstract does not establish matching test signers or scoring units.
+Only the local comparisons use identical held-out clips.</p>
+<h2>Runtime on saved frames</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ms</th>
+      <th>fps</th>
+      <th>stored_MB</th>
+    </tr>
+    <tr>
+      <th>method</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>svm</th>
+      <td>1.8463</td>
+      <td>541.6161</td>
+      <td>5.3435</td>
+    </tr>
+    <tr>
+      <th>reference</th>
+      <td>86.9730</td>
+      <td>11.4978</td>
+      <td>19.3020</td>
+    </tr>
+    <tr>
+      <th>fusion</th>
+      <td>162.7089</td>
+      <td>6.1459</td>
+      <td>27.1978</td>
+    </tr>
+  </tbody>
+</table>
+<p>Fold 1, batch one, CPU inference including preprocessing. Model size counts stored dependencies.
+FPS excludes webcam capture and browser rendering.</p>
+<h2>Training and validation</h2><img src="figures/learning.png" alt="Loss and validation macro-F1">
+<h2>Error analysis</h2><img src="figures/confusion.png" alt="Fusion confusion matrix">
+<p>Rows represent the recorded sign. Columns represent predictions. The examples below show a middle frame
+and its clip vote. The heat maps show the cropped image branch alone.</p>
+<img src="figures/errors.png" alt="Errors by signer"><img src="figures/gradcam.png" alt="Grad-CAM for cropped network">
+<h2>Limitations</h2><p>Filming conditions and signer identity overlap. Results reflect these four people.
+The S2 bright YA file has an S1 prefix and is grouped by its source folder. Spellings were mapped to
+the dataset chart and reviewed visually. Independent confirmation by an NSL signer is pending.</p>
+<p><a href="tables/predictions.csv">Clip predictions</a> · <a href="tables/letters.csv">Per-letter scores</a> ·
+<a href="https://zenodo.org/records/10478554">NSL23 v2, Sunuwar, Borah and Kharga, CC BY 4.0</a></p></main></html>
